@@ -1,4 +1,5 @@
 #include "../include/bintreelvlorder.h"
+#include "zigzag.h"
 
 int main() {
 
@@ -7,5 +8,6 @@ int main() {
 
   TreeNode *newRoot = new TreeNode(1);
   levelOrder(root);
+  zigzagBfs(root);
   return 0;
 }
