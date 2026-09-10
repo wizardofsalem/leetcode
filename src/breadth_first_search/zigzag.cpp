@@ -1,5 +1,5 @@
-#include "../include/zigzag.h"
-#include "treeNode.h"
+#include "breadth_first_search/zigzag.h"
+#include "data_structures/treeNode.h"
 #include <algorithm>
 #include <ranges>
 

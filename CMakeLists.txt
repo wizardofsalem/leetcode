@@ -6,19 +6,21 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(leetcodeexe)
-target_sources(leetcodeexe
-PRIVATE
-src/main.cpp)
-
-add_library(problems
-./src/binary-tree-level-order-traversal.cpp
-./src/zigzag.cpp
-./src/listNode.cpp
+add_library(data_structures
+  src/data_structures/listNode.cpp
 )
+target_include_directories(data_structures PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
-target_link_libraries(leetcodeexe PRIVATE problems)
-target_include_directories(problems PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+add_library(breadth_first_search
+  src/breadth_first_search/binary-tree-level-order-traversal.cpp
+  src/breadth_first_search/zigzag.cpp
+  src/breadth_first_search/maxDepthBinaryTree.cpp
+)
+target_include_directories(breadth_first_search PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(breadth_first_search PUBLIC data_structures)
+
+add_executable(leetcodeexe src/main.cpp)
+target_link_libraries(leetcodeexe PRIVATE breadth_first_search)
 
 option(LEETCODE_BUILD_BENCHMARKS "Build traversal benchmarks" OFF)
 if(LEETCODE_BUILD_BENCHMARKS)
@@ -33,5 +35,5 @@ if(LEETCODE_BUILD_BENCHMARKS)
   FetchContent_MakeAvailable(googlebenchmark)
   add_executable(level_order_benchmark benchmarks/level_order_benchmark.cpp)
   target_include_directories(level_order_benchmark PRIVATE include)
-  target_link_libraries(level_order_benchmark PRIVATE problems benchmark::benchmark)
+  target_link_libraries(level_order_benchmark PRIVATE breadth_first_search benchmark::benchmark)
 endif()

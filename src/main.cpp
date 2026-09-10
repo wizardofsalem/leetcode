@@ -1,5 +1,5 @@
-#include "../include/bintreelvlorder.h"
-#include "zigzag.h"
+#include "breadth_first_search/bintreelvlorder.h"
+#include "breadth_first_search/zigzag.h"
 
 int main() {
 

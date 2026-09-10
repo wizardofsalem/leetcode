@@ -1,4 +1,4 @@
-#include "../include/listNode.h"
+#include "data_structures/listNode.h"
 
 ListNode::ListNode() : val(0), next(nullptr) {}
 
