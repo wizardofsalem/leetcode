@@ -1,6 +1,11 @@
-#include <iostream>
+#include "../include/bintreelvlorder.h"
 
-int main()
-{
-    return 0;
+int main() {
+
+  TreeNode *root = new TreeNode(
+      3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+
+  TreeNode *newRoot = new TreeNode(1);
+  levelOrder(root);
+  return 0;
 }
