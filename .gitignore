@@ -1,2 +1,22 @@
 build/
+debug/
+cmake-build-*/
 .vscode/
+.cache/
+compile_commands.json
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+a.out
+
+# Local profiling output
+perf.data*
+*.perf
+/flamegraph.svg
