@@ -21,7 +21,6 @@ std::vector<std::vector<int>> levelOrder(TreeNode *root) {
   }
 
   std::vector<TreeNode *> inter{};
-  inter.reserve(1000000);
   while (!neighbours.empty()) {
     for (auto node : neighbours) {
       currentLevel.push_back(node->val);

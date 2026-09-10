@@ -13,9 +13,12 @@ src/main.cpp)
 
 add_library(problems
 ./src/binary-tree-level-order-traversal.cpp
+./src/zigzag.cpp
+./src/listNode.cpp
 )
 
 target_link_libraries(leetcodeexe PRIVATE problems)
+target_include_directories(problems PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 option(LEETCODE_BUILD_BENCHMARKS "Build traversal benchmarks" OFF)
 if(LEETCODE_BUILD_BENCHMARKS)
