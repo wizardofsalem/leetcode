@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+build_dir="$project_dir/build/benchmark"
+build_log="$(mktemp)"
+trap 'rm -f -- "$build_log"' EXIT
+if ! cmake -S "$project_dir" -B "$build_dir" -DCMAKE_BUILD_TYPE=Release -DLEETCODE_BUILD_BENCHMARKS=ON >"$build_log" 2>&1; then
+  cat "$build_log"
+  exit 1
+fi
+if ! cmake --build "$build_dir" --target level_order_benchmark -j2 >>"$build_log" 2>&1; then
+  cat "$build_log"
+  exit 1
+fi
+"$build_dir/level_order_benchmark" --benchmark_repetitions=3 --benchmark_report_aggregates_only=true "$@"
