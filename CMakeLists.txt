@@ -8,6 +8,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(data_structures
   src/data_structures/listNode.cpp
+        main.cpp
 )
 target_include_directories(data_structures PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
@@ -18,11 +19,23 @@ add_library(breadth_first_search
   src/breadth_first_search/levelOrderII.cpp
   src/breadth_first_search/minDepth.cpp
   src/breadth_first_search/pathSum.cpp
+  src/breadth_first_search/connectRightNode.cpp
+        main.cpp
+        src/breadth_first_search/lastStoneWeight.cpp
+        include/breadth_first_search/lastStoneWeight.h
+        include/breadth_first_search/kthLargest.h
+        src/breadth_first_search/kthLargest.cpp
+        include/breadth_first_search/kthLargest.h
+        include/breadth_first_search/mergeKLists.h
+        src/breadth_first_search/mergeKLists.cpp
 )
 target_include_directories(breadth_first_search PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(breadth_first_search PUBLIC data_structures)
 
-add_executable(leetcodeexe src/main.cpp)
+add_executable(leetcodeexe
+        main.cpp
+        src/breadth_first_search/lastStoneWeight.cpp
+        include/breadth_first_search/lastStoneWeight.h)
 target_link_libraries(leetcodeexe PRIVATE breadth_first_search)
 
 option(LEETCODE_BUILD_BENCHMARKS "Build traversal benchmarks" OFF)
