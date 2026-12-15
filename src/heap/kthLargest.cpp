@@ -1,4 +1,4 @@
-#include "breadth_first_search/kthLargest.h"
+#include "heap/kthLargest.h"
 KthLargest::KthLargest(int k, std::vector<int>& nums) : k_(k), kthLargestQueue_(std::greater<int>(), nums){
     while (kthLargestQueue_.size() > k) {
         kthLargestQueue_.pop();

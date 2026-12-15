@@ -1,4 +1,4 @@
-#include "breadth_first_search/medianFinder.h"
+#include "heap/medianFinder.h"
 
 MedianFinder::MedianFinder() {
 

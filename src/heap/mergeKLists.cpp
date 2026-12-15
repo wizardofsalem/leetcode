@@ -1,4 +1,4 @@
-#include "breadth_first_search/mergeKLists.h"
+#include "heap/mergeKLists.h"
 
 #include <queue>
 

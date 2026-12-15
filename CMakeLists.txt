@@ -6,41 +6,41 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(data_structures
-  src/data_structures/listNode.cpp
-        main.cpp
+# One library per topic. A topic's files live in include/<topic> and src/<topic>.
+# Every file in those folders is picked up, so a new problem needs no edit here.
+set(TOPICS
+  data_structures
+  breadth_first_search
+  heap
+  ordered_map
+  linked_list
 )
-target_include_directories(data_structures PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
-add_library(breadth_first_search
-  src/breadth_first_search/binary-tree-level-order-traversal.cpp
-  src/breadth_first_search/zigzag.cpp
-  src/breadth_first_search/maxDepthBinaryTree.cpp
-  src/breadth_first_search/levelOrderII.cpp
-  src/breadth_first_search/minDepth.cpp
-  src/breadth_first_search/pathSum.cpp
-  src/breadth_first_search/connectRightNode.cpp
-        main.cpp
-        src/breadth_first_search/lastStoneWeight.cpp
-        include/breadth_first_search/lastStoneWeight.h
-        include/breadth_first_search/kthLargest.h
-        src/breadth_first_search/kthLargest.cpp
-        include/breadth_first_search/kthLargest.h
-        include/breadth_first_search/mergeKLists.h
-        src/breadth_first_search/mergeKLists.cpp
-        include/breadth_first_search/medianFinder.h
-        src/breadth_first_search/medianFinder.cpp
-        include/breadth_first_search/singleThreadedCpu.h
-        src/breadth_first_search/singleThreadedCpu.cpp
-)
-target_include_directories(breadth_first_search PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
-target_link_libraries(breadth_first_search PUBLIC data_structures)
+function(add_topic_library topic)
+  file(GLOB sources CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/src/${topic}/*.cpp")
+  file(GLOB headers CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/include/${topic}/*.h")
 
-add_executable(leetcodeexe
-        main.cpp
-        src/breadth_first_search/lastStoneWeight.cpp
-        include/breadth_first_search/lastStoneWeight.h)
-target_link_libraries(leetcodeexe PRIVATE breadth_first_search)
+  # A topic with no .cpp files yet is header-only.
+  if(sources)
+    add_library(${topic} STATIC ${sources} ${headers})
+    set(scope PUBLIC)
+  else()
+    add_library(${topic} INTERFACE ${headers})
+    set(scope INTERFACE)
+  endif()
+
+  target_include_directories(${topic} ${scope} "${PROJECT_SOURCE_DIR}/include")
+  if(NOT topic STREQUAL "data_structures")
+    target_link_libraries(${topic} ${scope} data_structures)
+  endif()
+endfunction()
+
+foreach(topic IN LISTS TOPICS)
+  add_topic_library(${topic})
+endforeach()
+
+add_executable(leetcodeexe main.cpp)
+target_link_libraries(leetcodeexe PRIVATE ${TOPICS})
 
 option(LEETCODE_BUILD_BENCHMARKS "Build traversal benchmarks" OFF)
 if(LEETCODE_BUILD_BENCHMARKS)

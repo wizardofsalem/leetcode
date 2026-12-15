@@ -1,4 +1,4 @@
-#include "breadth_first_search/singleThreadedCpu.h"
+#include "heap/singleThreadedCpu.h"
 
 #include <queue>
 

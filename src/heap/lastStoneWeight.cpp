@@ -1,4 +1,4 @@
-#include "breadth_first_search/lastStoneWeight.h"
+#include "heap/lastStoneWeight.h"
 #include <queue>
 
 int lastStoneWeight(std::vector<int>& stones) {

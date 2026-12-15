@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "breadth_first_search/singleThreadedCpu.h"
+#include "heap/singleThreadedCpu.h"
 
 int main() {
     std::vector<std::vector<int>> tasks = {{1, 2}, {2, 4}, {3, 2}, {4, 1}};
