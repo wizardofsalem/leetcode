@@ -28,6 +28,10 @@ add_library(breadth_first_search
         include/breadth_first_search/kthLargest.h
         include/breadth_first_search/mergeKLists.h
         src/breadth_first_search/mergeKLists.cpp
+        include/breadth_first_search/medianFinder.h
+        src/breadth_first_search/medianFinder.cpp
+        include/breadth_first_search/singleThreadedCpu.h
+        src/breadth_first_search/singleThreadedCpu.cpp
 )
 target_include_directories(breadth_first_search PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(breadth_first_search PUBLIC data_structures)
