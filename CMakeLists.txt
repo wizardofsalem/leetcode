@@ -39,7 +39,11 @@ foreach(topic IN LISTS TOPICS)
   add_topic_library(${topic})
 endforeach()
 
-add_executable(leetcodeexe main.cpp)
+add_executable(leetcodeexe main.cpp
+        include/heap/lastStoneWeightVecHeap.h
+        src/heap/lastStoneWeightVecHeap.cpp
+        include/ordered_map/handOfStraights.h
+        src/ordered_map/handOfStraights.cpp)
 target_link_libraries(leetcodeexe PRIVATE ${TOPICS})
 
 option(LEETCODE_BUILD_BENCHMARKS "Build traversal benchmarks" OFF)
